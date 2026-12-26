@@ -3,7 +3,7 @@
 Claude Code plugin marketplace。
 
 ```
-/plugin marketplace add <GitHub 帳號>/quakty-marketplace
+/plugin marketplace add Quakty/quakty-marketplace
 /plugin install quakty-ruleset@quakty-marketplace
 ```
 
