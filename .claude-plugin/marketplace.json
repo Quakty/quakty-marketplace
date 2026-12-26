@@ -7,6 +7,11 @@
       "name": "quakty-ruleset",
       "source": "./plugins/quakty-ruleset",
       "description": "強制 CLAUDE.md 每條規範標明原因與時效，並定期審查過期、重複、互斥與層級錯置的規範。"
+    },
+    {
+      "name": "weboom",
+      "source": "./plugins/weboom",
+      "description": "Fast & automated web building, with you in the driver's seat. 你決定做什麼，weboom 負責釐清、出考題、實作、驗證、審查與發布，並維護可重建專案的規格書。"
     }
   ]
 }
