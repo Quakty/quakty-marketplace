@@ -35,6 +35,18 @@ flowchart TD
 
 以上靠流程規則與審查維持，沒有技術上的強制阻擋。
 
+## 選用的外部工具
+
+沒有安裝也能完整使用；第一次用得上時 weboom 會問你一次。
+
+| 工具 | 補強什麼 |
+| --- | --- |
+| [Bombadil](https://github.com/antithesishq/bombadil) | 自動操作網頁，找出沒想到的操作順序造成的錯誤 |
+| [Impeccable](https://github.com/pbakaus/impeccable) | 掃描畫面缺陷與常見的 AI 樣板感 |
+| [security-audit](https://github.com/cloudflare/security-audit-skill) | 更深入的資安審查；完整審查較花時間與額度，每次先問你 |
+
+審查與上線確認的部分做法參考 [ECC](https://github.com/affaan-m/ECC)。
+
 ## 規格書
 
 `.blueprint/` 記錄所有決策的最新狀態，並標明由使用者或 AI 決定，目標是只看它就能重建行為與外觀相同的專案。格式可選獨立 MD、Obsidian、HTML 或其他。

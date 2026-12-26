@@ -14,9 +14,9 @@ argument-hint: "[範圍或重點，例如 資安]（預設：全部）"
 
 ## 項目
 
-1. **完整測試**：執行全部自動測試與建置，再照 `verification/` 逐一實際操作所有功能，特別是跨功能的流程。
+1. **完整測試**：執行全部自動測試與建置，再照 `verification/` 逐一實際操作所有功能，特別是跨功能的流程。專案採用 Bombadil 時，用全部不變規則執行 5 分鐘以上；採用 Impeccable 時，掃描所有主要頁面。做法見 `${CLAUDE_PLUGIN_ROOT}/references/tools.md`。
 2. **獨立審查**：啟動 `weboom:reviewer` 代理審查整個產品，不是單一分支的差異。
-3. **資安**：啟動另一個 `weboom:reviewer` 代理，指定只做資安。
+3. **資安**：啟動另一個 `weboom:reviewer` 代理，指定只做資安。已安裝 `security-audit` skill 時，依 `${CLAUDE_PLUGIN_ROOT}/references/tools.md` 估算完整審查的代價，由使用者決定要不要加做。
 4. **規格書完整度**：啟動 `weboom:reviewer` 代理，只准讀 `.blueprint/`，列出「重建這個專案時還得猜什麼」。再對照程式碼，找出規格書與現況不符之處。
 
 2、3、4 互相獨立，可同時啟動。
