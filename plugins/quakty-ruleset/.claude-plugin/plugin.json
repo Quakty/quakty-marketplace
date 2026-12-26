@@ -1,0 +1,7 @@
+{
+  "name": "quakty-ruleset",
+  "version": "0.1.0",
+  "description": "強制 CLAUDE.md 每條規範標明原因與時效，並定期審查過期、重複、互斥與層級錯置的規範。",
+  "author": { "name": "Vincent Yang" },
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "quakty-marketplace",
+  "owner": { "name": "Vincent Yang" },
+  "metadata": { "description": "Quakty 的 Claude Code plugin marketplace" },
+  "plugins": [
+    {
+      "name": "quakty-ruleset",
+      "source": "./plugins/quakty-ruleset",
+      "description": "強制 CLAUDE.md 每條規範標明原因與時效，並定期審查過期、重複、互斥與層級錯置的規範。"
+    }
+  ]
+}
