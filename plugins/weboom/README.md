@@ -16,6 +16,25 @@ flowchart TD
   G -->|發布結束| D
 ```
 
+工作迴圈的步驟，以及選用的外部工具在哪一步加入（虛線，沒裝就略過）：
+
+```mermaid
+flowchart TD
+  S1[釐清] --> S2[切小] --> S3[出考題] --> S4[實作] --> S5{驗證}
+  S5 -->|通過| S6{審查}
+  S5 -->|沒過| S4
+  S6 -->|通過| S7[交付]
+  S6 -->|沒過| S4
+  B1([Bombadil<br>把規格寫成不變規則]) -.-> S3
+  B2([Bombadil<br>隨機操作，找違反規則處]) -.-> S5
+  I1([Impeccable<br>提出風格與版面，由你選]) -.-> S1
+  I2([Impeccable<br>製作與潤飾畫面]) -.-> S4
+  I3([Impeccable<br>掃描改到的頁面]) -.-> S5
+  A([security-audit<br>改到敏感處時加做]) -.-> S6
+```
+
+全面檢查也可加用這三個工具；其中 security-audit 的完整審查每次都會先問你。
+
 | 指令 | 用途 |
 | --- | --- |
 | `/weboom:start` | 開場，或回到檢查點 |
@@ -35,8 +54,22 @@ flowchart TD
 
 以上靠流程規則與審查維持，沒有技術上的強制阻擋。
 
+## 選用的外部工具
+
+沒有安裝也能完整使用；第一次用得上時 weboom 會問你一次。
+
+| 工具 | 補強什麼 |
+| --- | --- |
+| [Bombadil](https://github.com/antithesishq/bombadil) | 自動操作網頁，找出沒想到的操作順序造成的錯誤 |
+| [Impeccable](https://github.com/pbakaus/impeccable) | 設計畫面的風格與版面、潤飾，並掃描畫面缺陷與常見的 AI 樣板感 |
+| [security-audit](https://github.com/cloudflare/security-audit-skill) | 更深入的資安審查；完整審查較花時間與額度，每次先問你 |
+
+審查與上線確認的部分做法參考 [ECC](https://github.com/affaan-m/ECC)。
+
 ## 規格書
 
 `.blueprint/` 記錄所有決策的最新狀態，並標明由使用者或 AI 決定，目標是只看它就能重建行為與外觀相同的專案。格式可選獨立 MD、Obsidian、HTML 或其他。
+
+採用 Impeccable 設計畫面時，專案根目錄會多出 `PRODUCT.md` 與 `DESIGN.md` 兩個 symlink，指向 `.blueprint/` 的主檔案。
 
 `to-do.md` 會寫出尚未修補的弱點，推送到公開 repo 前請留意。
