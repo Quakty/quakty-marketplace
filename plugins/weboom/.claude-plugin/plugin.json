@@ -1,6 +1,6 @@
 {
   "name": "weboom",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Fast & automated web building, with you in the driver's seat. 你決定做什麼，weboom 負責釐清、出考題、實作、驗證、審查與發布，並維護可重建專案的規格書。",
   "author": { "name": "Vincent Yang" },
   "license": "Apache-2.0"
