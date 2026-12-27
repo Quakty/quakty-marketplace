@@ -70,4 +70,6 @@ flowchart TD
 
 `.blueprint/` 記錄所有決策的最新狀態，並標明由使用者或 AI 決定，目標是只看它就能重建行為與外觀相同的專案。格式可選獨立 MD、Obsidian、HTML 或其他。
 
+採用 Impeccable 設計畫面時，專案根目錄會多出 `PRODUCT.md` 與 `DESIGN.md` 兩個 symlink，指向 `.blueprint/` 的主檔案。
+
 `to-do.md` 會寫出尚未修補的弱點，推送到公開 repo 前請留意。
