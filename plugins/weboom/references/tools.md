@@ -38,17 +38,24 @@ npx bombadil browser test --headless --exit-on-violation --time-limit 1m --outpu
 
 需要安裝它的 skill：依它的 README 把 `.claude/skills/impeccable` 複製到 `~/.claude/skills/impeccable`。不建議用它的 plugin 或安裝程式附的 hook：hook 會在每個專案編輯畫面檔案時自動檢查，不限 weboom 專案。
 
-它原本把設計決定寫進 `PRODUCT.md` 與 `DESIGN.md`。在 weboom 中由 `.blueprint/index` 與 `.blueprint/style` 取代，它的指示與本節衝突時照本節做。
+它原本把設計決定寫進 `PRODUCT.md` 與 `DESIGN.md`。在 weboom 中，主檔案是 `.blueprint/index` 與 `.blueprint/style`，只用 symlink 讓它讀取；它的指示與本節衝突時照本節做。
 
 **釐清時：選方向與版面**
 
-1. 在專案外開一個暫存目錄，用 `.blueprint/index` 的內容寫一份 `PRODUCT.md`；已有 `.blueprint/style` 時，再用它寫一份 `DESIGN.md`。這一步的指令都在這個目錄執行，不在專案裡執行。
+1. 先提交 `.blueprint/` 的變更，再於專案外開一個暫存目錄，用絕對路徑建立 symlink。這一步的指令都在這個目錄執行，不在專案裡執行。
+
+   ```
+   ln -s <專案>/.blueprint/index.md PRODUCT.md
+   ln -s <專案>/.blueprint/style.md DESIGN.md    # 已有風格時才建立
+   ```
+
+   規格書是 HTML 等非 MD 格式，或系統不能建立 symlink 時，改為在暫存目錄轉成一份 MD。它提醒設定過舊或建議執行 `doctor` 時忽略，因為規格書本來就不是它的格式。
 2. 依情況使用 `impeccable` skill，流程照它的 `reference/shape.md`：
    - 還沒有風格：請它提出視覺方向，取代 `style.md` 訂定風格的第 2 步。
    - 風格已定，要做全新的一整頁：請它提出版面方案，風格不變。
    - 在既有頁面加東西：不用這一步，沿用原有版面。
 3. 由使用者選。它第一次會問要不要回傳使用統計，原樣轉問使用者，不代為回答。
-4. 把結果寫進 `.blueprint/`：風格依 `style.md` 的第 3 步寫下確切的值，版面寫進該頁的規格，包含首屏內容、順序、主要動作與各種狀態。寫完刪除暫存目錄。
+4. 用 `git status` 確認 `.blueprint/` 沒有被它透過 symlink 改到；有就還原它的改動。再把結果寫進 `.blueprint/`：風格依 `style.md` 的第 3 步寫下確切的值，版面寫進該頁的規格，包含首屏內容、順序、主要動作與各種狀態。寫完刪除暫存目錄，只刪 symlink，不動主檔案。
 
 到選定為止，不讓它接著實作；考題有效後才寫畫面。
 
