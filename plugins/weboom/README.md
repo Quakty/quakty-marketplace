@@ -27,7 +27,9 @@ flowchart TD
   S6 -->|沒過| S4
   B1([Bombadil<br>把規格寫成不變規則]) -.-> S3
   B2([Bombadil<br>隨機操作，找違反規則處]) -.-> S5
-  I([Impeccable<br>掃描改到的頁面]) -.-> S5
+  I1([Impeccable<br>提出風格與版面，由你選]) -.-> S1
+  I2([Impeccable<br>製作與潤飾畫面]) -.-> S4
+  I3([Impeccable<br>掃描改到的頁面]) -.-> S5
   A([security-audit<br>改到敏感處時加做]) -.-> S6
 ```
 
@@ -59,7 +61,7 @@ flowchart TD
 | 工具 | 補強什麼 |
 | --- | --- |
 | [Bombadil](https://github.com/antithesishq/bombadil) | 自動操作網頁，找出沒想到的操作順序造成的錯誤 |
-| [Impeccable](https://github.com/pbakaus/impeccable) | 掃描畫面缺陷與常見的 AI 樣板感 |
+| [Impeccable](https://github.com/pbakaus/impeccable) | 設計畫面的風格與版面、潤飾，並掃描畫面缺陷與常見的 AI 樣板感 |
 | [security-audit](https://github.com/cloudflare/security-audit-skill) | 更深入的資安審查；完整審查較花時間與額度，每次先問你 |
 
 審查與上線確認的部分做法參考 [ECC](https://github.com/affaan-m/ECC)。
