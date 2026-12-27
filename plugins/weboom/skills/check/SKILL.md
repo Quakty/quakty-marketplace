@@ -8,7 +8,7 @@ argument-hint: "[範圍或重點，例如 資安]（預設：全部）"
 
 範圍：$ARGUMENTS
 
-先完整讀過 `${CLAUDE_PLUGIN_ROOT}/references/rules.md` 與 `.blueprint/index`。待辦有 `[進行中]` 的項目時，依 `rules.md` 先請使用者選擇做完或擱置。
+先完整讀過 `${CLAUDE_PLUGIN_ROOT}/references/rules.md` 與 `.blueprint/index`。`.weboom/current.md` 的 status 不是 `done` 時，依 `rules.md` 的「這一輪還沒結束」處理。
 
 只回報問題，不修改程式碼。使用者指定範圍時，只做相關項目。
 

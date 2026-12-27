@@ -8,11 +8,11 @@ argument-hint: "[預覽版 | 正式 | 退回]"
 
 要求：$ARGUMENTS
 
-先完整讀過 `${CLAUDE_PLUGIN_ROOT}/references/rules.md`、`.blueprint/index`、`.blueprint/stack` 與 `.blueprint/issue/to-do.md`。待辦有 `[進行中]` 的項目時，依 `rules.md` 先請使用者選擇做完或擱置。
+先完整讀過 `${CLAUDE_PLUGIN_ROOT}/references/rules.md`、`.blueprint/index`、`.blueprint/stack` 與 `.blueprint/issue/to-do.md`。`.weboom/current.md` 的 status 不是 `done` 時，依 `rules.md` 的「這一輪還沒結束」處理；要求退回時不受此限。
 
 要求退回時，直接做「退回」。
 
-只發布目前分支上已接受的成果。待辦有 `[擱置]` 的項目時，代表目前分支含有未完成的程式，不要部署：請使用者先做完、丟棄，或自行切到沒有它的分支。
+發布的是目前分支上已提交的成果。
 
 ## 1. 發布前檢查
 

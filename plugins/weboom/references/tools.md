@@ -7,7 +7,7 @@
 - **第一次用得上時問一次**：說明用途、代價與安裝方式，由使用者決定。決定與確切版本寫入 `.blueprint/stack`，之後照紀錄執行，不再問。
 - **`.blueprint/` 是唯一的規格**：外部工具的建議與規格衝突時以規格為準。不執行會另外建立規格檔的指令。
 - **結果先查證**：工具回報的是線索。能重現或能指出程式碼才算問題，再依 weboom 的分類處理。
-- 報告與執行紀錄放在專案外的暫存目錄，不提交；其中可能有未修補的弱點。
+- 報告與執行紀錄放在 `.weboom/tmp/`，不提交；其中可能有未修補的弱點。
 - 只用於本機或預覽版，不用於正式網址。
 
 | 工具 | 補強什麼 | 在哪裡用 |
@@ -27,7 +27,7 @@
 **執行**：
 
 ```
-npx bombadil browser test --headless --exit-on-violation --time-limit 1m --output-path <暫存檔> <本機網址> <規格檔>
+npx bombadil browser test --headless --exit-on-violation --time-limit 1m --output-path .weboom/tmp/<檔名> <本機網址> <規格檔>
 ```
 
 - 結束碼 0 是時間內沒找到問題，不代表沒有問題；2 是違反規則；1 是沒有正常執行，不能當成通過。
@@ -42,7 +42,7 @@ npx bombadil browser test --headless --exit-on-violation --time-limit 1m --outpu
 
 **採用時：建立 link**
 
-在專案根目錄執行，與 `.gitignore` 一起提交，之後長期保留：
+在專案根目錄執行，與 `.gitignore` 隨這一輪提交，之後長期保留：
 
 ```
 ln -s .blueprint/index.md PRODUCT.md
@@ -51,13 +51,13 @@ ln -s .blueprint/style.md DESIGN.md    # 風格訂定後才建立
 
 - 根目錄已有同名的一般檔案時不要覆蓋，先問使用者怎麼處理。
 - 把 `.impeccable/` 加入 `.gitignore`，那是它的工作檔。
-- 透過 link 寫入會直接改到主檔案。每次用完它的指令，都用 `git diff` 確認 `.blueprint/` 沒有被它改到；有就只還原它的改動。
-- 規格書是 HTML 等非 MD 格式，或系統不能建立 symlink 時，不建立 link：在專案外的暫存目錄轉成一份 MD，選方向的指令在那裡執行，用完刪除。
+- 透過 link 寫入會直接改到主檔案。每次用它的指令前，先把 `.blueprint/` 複製到 `.weboom/tmp/blueprint/`（先刪掉舊的複本），用完後以 `diff -r` 比較；有被它改到就只還原它的改動。
+- 規格書是 HTML 等非 MD 格式，或系統不能建立 symlink 時，不建立 link：在 `.weboom/tmp/` 轉成一份 MD，選方向的指令在那裡執行，用完刪除。
 - 它提醒設定過舊或建議執行 `doctor` 時忽略，因為規格書本來就不是它的格式。
 
 **釐清時：選方向與版面**
 
-1. 先提交 `.blueprint/` 的變更，才分得出哪些是它改的。
+1. 先依上面的做法複製 `.blueprint/`，才分得出哪些是它改的。
 2. 依情況使用 `impeccable` skill，流程照它的 `reference/shape.md`：
    - 還沒有風格：請它提出視覺方向，取代 `style.md` 訂定風格的第 2 步。
    - 風格已定，要做全新的一整頁：請它提出版面方案，風格不變。
@@ -91,7 +91,7 @@ npx impeccable@<版本> detect --json --viewport 375x812 <本機網址>
 
 需要 Node.js 18 以上，依它的 README 把 skill 複製到 `~/.claude/skills/security-audit`。
 
-- **審查一輪工作**：只要這一輪動到程式碼、設定或相依套件，不論是否敏感，審查代理都用它的 diff review 模式審查這一輪起點到 `HEAD` 的差異。只用一個代理，不執行程式。
+- **審查一輪工作**：只要這一輪動到程式碼、設定或相依套件，不論是否敏感，審查代理都用它的 diff review 模式審查這一輪起點到目前檔案的差異，包含未提交與新增的檔案。只用一個代理，不執行程式。
 - **全面檢查**：完整審查會啟動許多代理，依專案大小可能花數十分鐘到數小時、數十美元。每次都先用它的 `advise.cjs` 估算，把代理數與時間告訴使用者，同意後才執行。由主對話執行，因為審查代理不能再啟動代理。使用者不同意就只做 weboom 自己的資安審查。
 
 結果一律依「資安不擋功能」處理：查證後寫入待辦。

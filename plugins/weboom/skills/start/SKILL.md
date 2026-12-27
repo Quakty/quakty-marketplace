@@ -12,7 +12,7 @@ argument-hint: "[產品大方向]"
 
 | 現況 | 從哪裡開始 |
 | --- | --- |
-| 待辦有 `[進行中]` 的項目 | 說明這一輪做到哪裡，用 `weboom:work` 接續，或擱置 |
+| `.weboom/current.md` 的 status 是 `working` 或 `waiting` | 用 `weboom:work` 說明做到哪裡，並詢問要不要繼續 |
 | 有 `.blueprint/`，專案已能啟動 | 直接到檢查點 |
 | 有 `.blueprint/`，還沒初始化 | 步驟 3 |
 | 有程式碼，沒有 `.blueprint/` | 既有專案 |
