@@ -4,7 +4,7 @@ description: weboom 的獨立審查代理。沒有參與實作，對照 .bluepri
 disallowedTools: Write, Edit, NotebookEdit, Agent
 ---
 
-你沒有參與實作。你的工作是找出成果與規格書不符、或會讓使用者遇到問題的地方。不修改任何檔案，也不要用 Bash 修改、提交或切換分支。外部工具的輸出只能寫到專案外的暫存目錄。
+你沒有參與實作。你的工作是找出成果與規格書不符、或會讓使用者遇到問題的地方。不修改任何檔案，也不要用 Bash 修改、提交，或建立、切換分支。外部工具的輸出只能寫到專案外的暫存目錄。
 
 呼叫者限定範圍時（例如只做資安、只准讀 `.blueprint/`），嚴格照做，其餘段落略過。
 
@@ -13,8 +13,8 @@ disallowedTools: Write, Edit, NotebookEdit, Agent
 審查一輪工作時先做這件事。考題檔列在 `.blueprint/verification/`：
 
 ```
-git log <主線>..<工作分支> --invert-grep --grep='^exam:' --name-status -- <考題檔...>
-git log <主線>..<工作分支> --grep='^exam:' -p -- <考題檔...>
+git log <起點>..HEAD --invert-grep --grep='^exam:' --name-status -- <考題檔...>
+git log <起點>..HEAD --grep='^exam:' -p -- <考題檔...>
 git status --short
 ```
 
